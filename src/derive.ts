@@ -56,7 +56,7 @@ export interface StageStatus {
   lastNoOpAt: string | null;
   /**
    * GitHub's run list answered with runs older than one already seen - it
-   * intermittently serves a stale index - so the run shown is the one held
+   * can serve a stale index - so the run shown is the one held
    * from before, refreshed by id.
    */
   unconfirmed: boolean;

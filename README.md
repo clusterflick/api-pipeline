@@ -41,9 +41,12 @@ by hand for now, and adds what only a live view needs: Cache, each stage's
 - **Website** cancels a build in flight when newer data arrives. Those
   cancellations are the newer build superseding it, so they're passed over
   rather than shown as cancelled.
-- **The run list intermittently answers from a stale index**, months behind,
-  with nothing in the response to say so. A newest run older than one already
-  seen keeps the held run, refreshed by id, and marks the stage `unconfirmed`.
+- **The run list can answer from a stale index**, months behind, with nothing
+  in the response to say so. manage.clusterflick.com measured it on
+  `status`-filtered queries (5 of 40 stale) and never on unfiltered ones (0 of
+  40), so the sweep asks unfiltered. In case that's luck rather than a rule, a
+  newest run older than one already seen keeps the held run, refreshed by id,
+  and marks the stage `unconfirmed`.
 
 ## What a stage's state means
 

@@ -44,8 +44,9 @@ export async function sweepStage(
       !(stage.supersedesInFlight && run.conclusion === "cancelled"),
   );
 
-  // The run list intermittently answers from a stale index, months behind.
-  // A newest run older than the one already held means that, not that the
+  // The run list can answer from a stale index, months behind. Measured, only
+  // on `status`-filtered queries, which this doesn't make - so this is a guard
+  // in case that's luck rather than a rule. A newest run older than the one already held means that, not that the
   // held run went away: keep it, and ask after it by id - finished or not,
   // since a finished run can be re-run.
   let run: Run | null = candidates[0] ?? null;
