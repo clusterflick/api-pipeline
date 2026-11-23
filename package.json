@@ -1,0 +1,19 @@
+{
+  "name": "api-pipeline",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "lint": "tsc --noEmit && tsc --noEmit -p test",
+    "format": "prettier --write --ignore-path .gitignore --ignore-path .prettierignore .",
+    "test": "vitest run",
+    "cf-typegen": "wrangler types"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.8.0",
+    "prettier": "3.10.0",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12",
+    "wrangler": "4.160.1"
+  }
+}

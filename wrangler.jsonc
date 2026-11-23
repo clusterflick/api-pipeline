@@ -1,0 +1,38 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "clusterflick-api-pipeline",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-09-01",
+  // GitHub's API over the public internet, never same-zone routing.
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  // Its own host, which manage.clusterflick.com's live pipeline view reads.
+  // Cloudflare makes the DNS record and certificate on deploy.
+  "routes": [{ "pattern": "pipeline.clusterflick.com", "custom_domain": true }],
+  "workers_dev": false,
+  "vars": {
+    // The pages allowed to read /status from a browser, comma-separated. A
+    // local manage site can be added in `.dev.vars`.
+    "ALLOWED_ORIGINS": "https://manage.clusterflick.com",
+  },
+  // A fine-grained token, read-only on Actions for the pipeline's repos. Every
+  // one is public, so the token buys rate limit (5,000 an hour against 60),
+  // not access. Set with `wrangler secret put`, locally in `.dev.vars`.
+  "secrets": { "required": ["GITHUB_TOKEN"] },
+  // One object holds the pipeline's state: the sweep writes it and /status
+  // reads it, so a reader never sees half a sweep.
+  "durable_objects": {
+    "bindings": [{ "name": "PIPELINE", "class_name": "PipelineState" }],
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PipelineState"] }],
+  // Every two minutes. An idle sweep is ~8 conditional requests, nearly all
+  // 304s, which GitHub doesn't count against the limit; a running stage adds
+  // its jobs. See the README for the budget.
+  "triggers": { "crons": ["*/2 * * * *"] },
+  // api-tmdb-search has 8787, api-profiles 8788, api-mcp 8789, api-alerts 8790.
+  "dev": { "port": 8791, "host": "localhost:8791" },
+  // Workers Paid has no spend cap, so a ceiling per invocation. A sweep is
+  // mostly waiting on GitHub, which doesn't count; reducing the responses is
+  // the CPU it spends.
+  "limits": { "cpu_ms": 1000 },
+  "observability": { "enabled": true },
+}

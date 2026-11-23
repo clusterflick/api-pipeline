@@ -1,0 +1,7 @@
+# Copy to .dev.vars for `wrangler dev`. Never commit .dev.vars.
+#
+# A fine-grained GitHub token, read-only on Actions for the pipeline's repos:
+# see the README's first deploy.
+GITHUB_TOKEN=
+# A local manage site, to read /status from it:
+# ALLOWED_ORIGINS=https://manage.clusterflick.com,http://localhost:3000

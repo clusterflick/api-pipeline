@@ -1,0 +1,124 @@
+{
+  "total_count": 9,
+  "jobs": [
+    {
+      "name": "Check if release already created today",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-23T05:54:36Z",
+      "started_at": "2026-11-23T05:54:38Z",
+      "completed_at": "2026-11-23T05:54:43Z",
+      "runner_name": "GitHub Actions 1000068448",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "html_url": "https://github.com/clusterflick/data-matched/actions/runs/45120692563/job/137513520674"
+    },
+    {
+      "name": "Match with Metacritic",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-23T05:54:43Z",
+      "started_at": "2026-11-23T05:54:45Z",
+      "completed_at": "2026-11-23T06:10:08Z",
+      "runner_name": "GitHub Actions 1000068449",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "html_url": "https://github.com/clusterflick/data-matched/actions/runs/45120692563/job/137513558379"
+    },
+    {
+      "name": "Match with Bechdel Test",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-23T05:54:43Z",
+      "started_at": "2026-11-23T05:54:44Z",
+      "completed_at": "2026-11-23T05:57:33Z",
+      "runner_name": "GitHub Actions 1000068450",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "html_url": "https://github.com/clusterflick/data-matched/actions/runs/45120692563/job/137513558444"
+    },
+    {
+      "name": "Match with The Movie DB",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-23T05:54:43Z",
+      "started_at": "2026-11-23T05:54:45Z",
+      "completed_at": "2026-11-23T05:56:07Z",
+      "runner_name": "GitHub Actions 1000068451",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "html_url": "https://github.com/clusterflick/data-matched/actions/runs/45120692563/job/137513558492"
+    },
+    {
+      "name": "Match with Rotten Tomatoes",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-23T05:54:43Z",
+      "started_at": "2026-11-23T05:54:45Z",
+      "completed_at": "2026-11-23T06:21:02Z",
+      "runner_name": "GitHub Actions 1000068453",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "html_url": "https://github.com/clusterflick/data-matched/actions/runs/45120692563/job/137513558539"
+    },
+    {
+      "name": "Match with Letterboxd",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-23T05:54:43Z",
+      "started_at": "2026-11-23T05:54:45Z",
+      "completed_at": "2026-11-23T06:25:35Z",
+      "runner_name": "self-hosted-optiplex5090-5",
+      "labels": [
+        "self-hosted",
+        "Linux",
+        "X64"
+      ],
+      "html_url": "https://github.com/clusterflick/data-matched/actions/runs/45120692563/job/137513558547"
+    },
+    {
+      "name": "Match with IMDB",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-23T05:54:43Z",
+      "started_at": "2026-11-23T05:54:45Z",
+      "completed_at": "2026-11-23T05:56:19Z",
+      "runner_name": "GitHub Actions 1000068452",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "html_url": "https://github.com/clusterflick/data-matched/actions/runs/45120692563/job/137513558562"
+    },
+    {
+      "name": "Create Release",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-23T06:25:36Z",
+      "started_at": "2026-11-23T06:25:37Z",
+      "completed_at": "2026-11-23T06:25:51Z",
+      "runner_name": "GitHub Actions 1000068469",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "html_url": "https://github.com/clusterflick/data-matched/actions/runs/45120692563/job/137524078243"
+    },
+    {
+      "name": "Trigger downstream",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-23T06:25:51Z",
+      "started_at": "2026-11-23T06:25:53Z",
+      "completed_at": "2026-11-23T06:25:57Z",
+      "runner_name": "GitHub Actions 1000068470",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "html_url": "https://github.com/clusterflick/data-matched/actions/runs/45120692563/job/137524171032"
+    }
+  ]
+}

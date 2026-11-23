@@ -1,0 +1,124 @@
+{
+  "total_count": 9,
+  "jobs": [
+    {
+      "name": "Check if release already created today",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-22T17:35:46Z",
+      "started_at": "2026-11-22T17:35:48Z",
+      "completed_at": "2026-11-22T17:35:51Z",
+      "runner_name": "GitHub Actions 1000068296",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "html_url": "https://github.com/clusterflick/data-matched/actions/runs/45050333136/job/137293809268"
+    },
+    {
+      "name": "Match with Letterboxd",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-11-22T17:35:52Z",
+      "started_at": "2026-11-22T17:35:52Z",
+      "completed_at": "2026-11-22T17:35:52Z",
+      "runner_name": null,
+      "labels": [
+        "self-hosted",
+        "Linux",
+        "X64"
+      ],
+      "html_url": "https://github.com/clusterflick/data-matched/actions/runs/45050333136/job/137293840538"
+    },
+    {
+      "name": "Match with Metacritic",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-11-22T17:35:52Z",
+      "started_at": "2026-11-22T17:35:52Z",
+      "completed_at": "2026-11-22T17:35:52Z",
+      "runner_name": null,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "html_url": "https://github.com/clusterflick/data-matched/actions/runs/45050333136/job/137293840673"
+    },
+    {
+      "name": "Match with The Movie DB",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-11-22T17:35:52Z",
+      "started_at": "2026-11-22T17:35:52Z",
+      "completed_at": "2026-11-22T17:35:52Z",
+      "runner_name": null,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "html_url": "https://github.com/clusterflick/data-matched/actions/runs/45050333136/job/137293841005"
+    },
+    {
+      "name": "Match with Rotten Tomatoes",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-11-22T17:35:52Z",
+      "started_at": "2026-11-22T17:35:52Z",
+      "completed_at": "2026-11-22T17:35:52Z",
+      "runner_name": null,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "html_url": "https://github.com/clusterflick/data-matched/actions/runs/45050333136/job/137293841105"
+    },
+    {
+      "name": "Match with IMDB",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-11-22T17:35:52Z",
+      "started_at": "2026-11-22T17:35:52Z",
+      "completed_at": "2026-11-22T17:35:52Z",
+      "runner_name": null,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "html_url": "https://github.com/clusterflick/data-matched/actions/runs/45050333136/job/137293841106"
+    },
+    {
+      "name": "Create Release",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-11-22T17:35:52Z",
+      "started_at": "2026-11-22T17:35:52Z",
+      "completed_at": "2026-11-22T17:35:52Z",
+      "runner_name": null,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "html_url": "https://github.com/clusterflick/data-matched/actions/runs/45050333136/job/137293841281"
+    },
+    {
+      "name": "Trigger downstream",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-11-22T17:35:52Z",
+      "started_at": "2026-11-22T17:35:52Z",
+      "completed_at": "2026-11-22T17:35:52Z",
+      "runner_name": null,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "html_url": "https://github.com/clusterflick/data-matched/actions/runs/45050333136/job/137293841395"
+    },
+    {
+      "name": "Match with Bechdel Test",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-11-22T17:35:52Z",
+      "started_at": "2026-11-22T17:35:52Z",
+      "completed_at": "2026-11-22T17:35:52Z",
+      "runner_name": null,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "html_url": "https://github.com/clusterflick/data-matched/actions/runs/45050333136/job/137293841403"
+    }
+  ]
+}

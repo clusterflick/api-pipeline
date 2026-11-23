@@ -1,0 +1,421 @@
+{
+  "total_count": 32,
+  "jobs": [
+    {
+      "name": "Retrieve Remaining Cinemas (Part 9)",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-11-22T07:55:19Z",
+      "started_at": "2026-11-22T07:55:22Z",
+      "completed_at": "2026-11-22T08:02:57Z",
+      "runner_name": "self-hosted-optiplex-2",
+      "labels": [
+        "self-hosted"
+      ],
+      "html_url": "https://github.com/clusterflick/data-retrieved/actions/runs/44983135857/job/137140451779"
+    },
+    {
+      "name": "Retrieve TicketSource",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-22T07:55:20Z",
+      "started_at": "2026-11-22T04:00:48Z",
+      "completed_at": "2026-11-22T04:21:47Z",
+      "runner_name": "self-hosted-optiplex-4",
+      "labels": [
+        "self-hosted"
+      ],
+      "html_url": "https://github.com/clusterflick/data-retrieved/actions/runs/44983135857/job/137140452348"
+    },
+    {
+      "name": "Retrieve Cineworld",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-22T07:55:20Z",
+      "started_at": "2026-11-22T04:03:08Z",
+      "completed_at": "2026-11-22T04:09:04Z",
+      "runner_name": "self-hosted-optiplex-1",
+      "labels": [
+        "self-hosted"
+      ],
+      "html_url": "https://github.com/clusterflick/data-retrieved/actions/runs/44983135857/job/137140452524"
+    },
+    {
+      "name": "Retrieve Remaining Cinemas (Part 2)",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-22T07:55:20Z",
+      "started_at": "2026-11-22T04:00:49Z",
+      "completed_at": "2026-11-22T04:03:15Z",
+      "runner_name": "GitHub Actions 1000068050",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "html_url": "https://github.com/clusterflick/data-retrieved/actions/runs/44983135857/job/137140452611"
+    },
+    {
+      "name": "Retrieve Remaining Cinemas (Part 7)",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-22T07:55:20Z",
+      "started_at": "2026-11-22T04:00:49Z",
+      "completed_at": "2026-11-22T04:06:05Z",
+      "runner_name": "GitHub Actions 1000068059",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "html_url": "https://github.com/clusterflick/data-retrieved/actions/runs/44983135857/job/137140452620"
+    },
+    {
+      "name": "Retrieve ODEON",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-22T07:55:20Z",
+      "started_at": "2026-11-22T04:00:48Z",
+      "completed_at": "2026-11-22T04:10:54Z",
+      "runner_name": "self-hosted-optiplex-6",
+      "labels": [
+        "self-hosted"
+      ],
+      "html_url": "https://github.com/clusterflick/data-retrieved/actions/runs/44983135857/job/137140452621"
+    },
+    {
+      "name": "Retrieve Vue (Part 1)",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-22T07:55:20Z",
+      "started_at": "2026-11-22T04:00:48Z",
+      "completed_at": "2026-11-22T04:06:40Z",
+      "runner_name": "self-hosted-optiplex5090-4",
+      "labels": [
+        "self-hosted"
+      ],
+      "html_url": "https://github.com/clusterflick/data-retrieved/actions/runs/44983135857/job/137140452697"
+    },
+    {
+      "name": "Retrieve Remaining Cinemas (Part 3)",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-22T07:55:20Z",
+      "started_at": "2026-11-22T04:00:48Z",
+      "completed_at": "2026-11-22T04:03:39Z",
+      "runner_name": "GitHub Actions 1000068057",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "html_url": "https://github.com/clusterflick/data-retrieved/actions/runs/44983135857/job/137140452707"
+    },
+    {
+      "name": "Retrieve BFI",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-22T07:55:20Z",
+      "started_at": "2026-11-22T04:00:48Z",
+      "completed_at": "2026-11-22T05:09:37Z",
+      "runner_name": "self-hosted-optiplex-7",
+      "labels": [
+        "self-hosted"
+      ],
+      "html_url": "https://github.com/clusterflick/data-retrieved/actions/runs/44983135857/job/137140452712"
+    },
+    {
+      "name": "Retrieve Curzon",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-22T07:55:20Z",
+      "started_at": "2026-11-22T04:00:48Z",
+      "completed_at": "2026-11-22T04:09:56Z",
+      "runner_name": "self-hosted-optiplex-5",
+      "labels": [
+        "self-hosted"
+      ],
+      "html_url": "https://github.com/clusterflick/data-retrieved/actions/runs/44983135857/job/137140452739"
+    },
+    {
+      "name": "Retrieve Vue (Part 2)",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-22T07:55:20Z",
+      "started_at": "2026-11-22T04:00:49Z",
+      "completed_at": "2026-11-22T04:04:23Z",
+      "runner_name": "self-hosted-optiplex-8",
+      "labels": [
+        "self-hosted"
+      ],
+      "html_url": "https://github.com/clusterflick/data-retrieved/actions/runs/44983135857/job/137140452757"
+    },
+    {
+      "name": "Retrieve Everyman",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-22T07:55:20Z",
+      "started_at": "2026-11-22T04:00:49Z",
+      "completed_at": "2026-11-22T04:02:25Z",
+      "runner_name": "GitHub Actions 1000068060",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "html_url": "https://github.com/clusterflick/data-retrieved/actions/runs/44983135857/job/137140452959"
+    },
+    {
+      "name": "Retrieve Remaining Cinemas (Part 6)",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-22T07:55:25Z",
+      "started_at": "2026-11-22T04:00:49Z",
+      "completed_at": "2026-11-22T04:02:56Z",
+      "runner_name": "GitHub Actions 1000068055",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "html_url": "https://github.com/clusterflick/data-retrieved/actions/runs/44983135857/job/137140472372"
+    },
+    {
+      "name": "Retrieve Rooftop Cinema Club",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-22T07:55:25Z",
+      "started_at": "2026-11-22T04:00:49Z",
+      "completed_at": "2026-11-22T04:01:48Z",
+      "runner_name": "GitHub Actions 1000068058",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "html_url": "https://github.com/clusterflick/data-retrieved/actions/runs/44983135857/job/137140472649"
+    },
+    {
+      "name": "Retrieve Remaining Cinemas (Part 4)",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-22T07:55:25Z",
+      "started_at": "2026-11-22T04:00:49Z",
+      "completed_at": "2026-11-22T04:04:25Z",
+      "runner_name": "GitHub Actions 1000068053",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "html_url": "https://github.com/clusterflick/data-retrieved/actions/runs/44983135857/job/137140472691"
+    },
+    {
+      "name": "Retrieve Electric Cinema",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-22T07:55:27Z",
+      "started_at": "2026-11-22T04:00:49Z",
+      "completed_at": "2026-11-22T04:01:58Z",
+      "runner_name": "GitHub Actions 1000068062",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "html_url": "https://github.com/clusterflick/data-retrieved/actions/runs/44983135857/job/137140477991"
+    },
+    {
+      "name": "Retrieve Indy Cinema Group",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-22T07:55:27Z",
+      "started_at": "2026-11-22T04:00:49Z",
+      "completed_at": "2026-11-22T04:02:41Z",
+      "runner_name": "GitHub Actions 1000068054",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "html_url": "https://github.com/clusterflick/data-retrieved/actions/runs/44983135857/job/137140479264"
+    },
+    {
+      "name": "Retrieve Eventbrite",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-22T07:55:27Z",
+      "started_at": "2026-11-22T04:00:48Z",
+      "completed_at": "2026-11-22T04:41:59Z",
+      "runner_name": "self-hosted-optiplex5090-7",
+      "labels": [
+        "self-hosted"
+      ],
+      "html_url": "https://github.com/clusterflick/data-retrieved/actions/runs/44983135857/job/137140479973"
+    },
+    {
+      "name": "Retrieve Picturehouses (Part 1)",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-22T07:55:27Z",
+      "started_at": "2026-11-22T04:00:49Z",
+      "completed_at": "2026-11-22T04:14:30Z",
+      "runner_name": "self-hosted-optiplex5090-3",
+      "labels": [
+        "self-hosted"
+      ],
+      "html_url": "https://github.com/clusterflick/data-retrieved/actions/runs/44983135857/job/137140481147"
+    },
+    {
+      "name": "Retrieve Savoy Systems",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-22T07:55:28Z",
+      "started_at": "2026-11-22T04:00:49Z",
+      "completed_at": "2026-11-22T04:02:27Z",
+      "runner_name": "GitHub Actions 1000068056",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "html_url": "https://github.com/clusterflick/data-retrieved/actions/runs/44983135857/job/137140481931"
+    },
+    {
+      "name": "Retrieve Close-Up Film Centre",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-22T07:55:28Z",
+      "started_at": "2026-11-22T04:00:48Z",
+      "completed_at": "2026-11-22T04:07:45Z",
+      "runner_name": "self-hosted-optiplex-2",
+      "labels": [
+        "self-hosted"
+      ],
+      "html_url": "https://github.com/clusterflick/data-retrieved/actions/runs/44983135857/job/137140483249"
+    },
+    {
+      "name": "Retrieve Tate",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-22T07:55:28Z",
+      "started_at": "2026-11-22T04:00:49Z",
+      "completed_at": "2026-11-22T04:01:54Z",
+      "runner_name": "GitHub Actions 1000068064",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "html_url": "https://github.com/clusterflick/data-retrieved/actions/runs/44983135857/job/137140483985"
+    },
+    {
+      "name": "Retrieve Remaining Cinemas (Part 8)",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-22T07:55:28Z",
+      "started_at": "2026-11-22T04:00:48Z",
+      "completed_at": "2026-11-22T04:19:07Z",
+      "runner_name": "self-hosted-optiplex5090-8",
+      "labels": [
+        "self-hosted"
+      ],
+      "html_url": "https://github.com/clusterflick/data-retrieved/actions/runs/44983135857/job/137140484472"
+    },
+    {
+      "name": "Retrieve Firmdale Hotels",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-22T07:55:28Z",
+      "started_at": "2026-11-22T04:00:49Z",
+      "completed_at": "2026-11-22T04:01:54Z",
+      "runner_name": "GitHub Actions 1000068052",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "html_url": "https://github.com/clusterflick/data-retrieved/actions/runs/44983135857/job/137140484896"
+    },
+    {
+      "name": "Retrieve Sources (Part 1)",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-22T07:55:29Z",
+      "started_at": "2026-11-22T04:00:48Z",
+      "completed_at": "2026-11-22T04:21:27Z",
+      "runner_name": "self-hosted-optiplex-3",
+      "labels": [
+        "self-hosted"
+      ],
+      "html_url": "https://github.com/clusterflick/data-retrieved/actions/runs/44983135857/job/137140486060"
+    },
+    {
+      "name": "Retrieve Source-Only Venues",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-22T07:55:29Z",
+      "started_at": "2026-11-22T04:00:48Z",
+      "completed_at": "2026-11-22T04:03:39Z",
+      "runner_name": "GitHub Actions 1000068051",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "html_url": "https://github.com/clusterflick/data-retrieved/actions/runs/44983135857/job/137140486597"
+    },
+    {
+      "name": "Retrieve Olympic Studios",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-22T07:55:29Z",
+      "started_at": "2026-11-22T04:00:49Z",
+      "completed_at": "2026-11-22T04:02:07Z",
+      "runner_name": "GitHub Actions 1000068049",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "html_url": "https://github.com/clusterflick/data-retrieved/actions/runs/44983135857/job/137140486741"
+    },
+    {
+      "name": "Retrieve Picturehouses (Part 2)",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-22T07:55:29Z",
+      "started_at": "2026-11-22T04:00:49Z",
+      "completed_at": "2026-11-22T04:11:44Z",
+      "runner_name": "self-hosted-optiplex5090-2",
+      "labels": [
+        "self-hosted"
+      ],
+      "html_url": "https://github.com/clusterflick/data-retrieved/actions/runs/44983135857/job/137140487490"
+    },
+    {
+      "name": "Retrieve Sources (Part 2)",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-22T07:55:29Z",
+      "started_at": "2026-11-22T04:00:48Z",
+      "completed_at": "2026-11-22T04:06:48Z",
+      "runner_name": "self-hosted-optiplex5090-6",
+      "labels": [
+        "self-hosted"
+      ],
+      "html_url": "https://github.com/clusterflick/data-retrieved/actions/runs/44983135857/job/137140488400"
+    },
+    {
+      "name": "Retrieve Remaining Cinemas (Part 1)",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-22T07:55:29Z",
+      "started_at": "2026-11-22T04:00:49Z",
+      "completed_at": "2026-11-22T04:04:15Z",
+      "runner_name": "GitHub Actions 1000068061",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "html_url": "https://github.com/clusterflick/data-retrieved/actions/runs/44983135857/job/137140488459"
+    },
+    {
+      "name": "Retrieve Remaining Cinemas (Part 5)",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-22T07:55:29Z",
+      "started_at": "2026-11-22T04:00:49Z",
+      "completed_at": "2026-11-22T04:05:02Z",
+      "runner_name": "GitHub Actions 1000068063",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "html_url": "https://github.com/clusterflick/data-retrieved/actions/runs/44983135857/job/137140489053"
+    },
+    {
+      "name": "Create Release",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-11-22T08:02:57Z",
+      "started_at": "2026-11-22T08:02:57Z",
+      "completed_at": "2026-11-22T08:02:57Z",
+      "runner_name": null,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "html_url": "https://github.com/clusterflick/data-retrieved/actions/runs/44983135857/job/137142188000"
+    }
+  ]
+}
