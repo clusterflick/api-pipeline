@@ -211,6 +211,38 @@ describe("a sweep", () => {
     );
   });
 
+  it("flags a stage whose dispatch never arrived, and only that one", async () => {
+    // Retrieve's afternoon run publishes, and Transform never starts.
+    const retrieve = copy(raw.retrieveRuns);
+    Object.assign(retrieve.workflow_runs[0], {
+      status: "completed",
+      conclusion: "success",
+      updated_at: "2026-11-23T17:13:01Z",
+    });
+    github.runsByRepo["data-retrieved"] = retrieve;
+
+    await sweep();
+    const { body } = await getStatus();
+
+    expect(body.state).toBe("attention");
+    expect(body.attention).toEqual([
+      {
+        stage: "transform",
+        message:
+          "Retrieve published at 2026-11-23T17:13:01Z and Transform hasn't started since: its dispatch hasn't arrived",
+      },
+    ]);
+    expect(stageOf(body, "transform")).toMatchObject({
+      state: "succeeded",
+      waitingOn: { stage: "retrieve", reason: "dispatch", overdue: true },
+    });
+    expect(stageOf(body, "diff").waitingOn).toMatchObject({
+      stage: "transform",
+      reason: "upstream",
+    });
+    expect(stageOf(body, "retrieve").waitingOn).toBeNull();
+  });
+
   it("passes over a website build cancelled by a newer one", async () => {
     const website = copy(raw.websiteRuns);
     website.workflow_runs[0].conclusion = "cancelled";

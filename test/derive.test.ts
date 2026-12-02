@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   deriveStage,
+  deriveWaiting,
+  DISPATCH_GRACE_MS,
   RERUN_GRACE_MS,
   STALE_AFTER_MS,
   type StageReading,
@@ -283,5 +285,193 @@ describe("staleness", () => {
     );
     expect(status.stale).toBe(false);
     expect(status.attention).toBeNull();
+  });
+});
+
+describe("a stage behind the one before it", () => {
+  // 2 December 2026: Retrieve published at 17:13, GitHub accepted its
+  // dispatch to Transform and then dropped it, and every run stayed green.
+  const PUBLISHED = "2026-12-02T17:13:01Z";
+  const run = (
+    createdAt: string,
+    updatedAt: string,
+    extra: Partial<Run> = {},
+  ) => ({
+    ...runs.transform[0],
+    status: "completed",
+    conclusion: "success",
+    createdAt,
+    startedAt: createdAt,
+    updatedAt,
+    ...extra,
+  });
+  // Each stage's latest run, the morning's run all the way down.
+  const morning: Record<string, Run> = {
+    retrieve: run("2026-12-02T16:00:47Z", PUBLISHED),
+    transform: run("2026-12-02T05:09:13Z", "2026-12-02T05:23:36Z"),
+    diff: run("2026-12-02T05:23:40Z", "2026-12-02T05:25:06Z"),
+    cache: run("2026-12-02T05:25:10Z", "2026-12-02T05:33:15Z"),
+    combine: run("2026-12-02T05:33:20Z", "2026-12-02T05:35:34Z"),
+    match: run("2026-12-02T05:35:40Z", "2026-12-02T06:05:41Z"),
+    calendar: run("2026-12-02T05:35:40Z", "2026-12-02T05:36:55Z"),
+    website: run("2026-12-02T06:05:45Z", "2026-12-02T06:12:00Z"),
+  };
+
+  function judge(
+    now: number,
+    latest: Record<string, Run> = morning,
+    latestRunAt: Record<string, string> = {},
+  ) {
+    const statuses = deriveWaiting(
+      STAGES.map((each) =>
+        deriveStage(
+          each,
+          reading(latest[each.key], [], {
+            lastSuccessAt: latest[each.key].updatedAt,
+          }),
+          now,
+        ),
+      ),
+      Object.fromEntries(
+        STAGES.map((each) => [
+          each.key,
+          latestRunAt[each.key] ?? latest[each.key].createdAt,
+        ]),
+      ),
+      now,
+    );
+    return Object.fromEntries(statuses.map((each) => [each.key, each]));
+  }
+
+  // Before Retrieve's afternoon run: everything caught up with the morning's.
+  const midday = {
+    ...morning,
+    retrieve: run("2026-12-02T04:00:48Z", "2026-12-02T05:09:10Z"),
+  };
+
+  const after = (ms: number) => Date.parse(PUBLISHED) + ms;
+
+  it("is due while the dispatch has time to arrive", () => {
+    const stages = judge(after(5 * 60 * 1000));
+    expect(stages.retrieve.waitingOn).toBeNull();
+    expect(stages.transform.waitingOn).toEqual({
+      stage: "retrieve",
+      reason: "dispatch",
+      since: PUBLISHED,
+      overdue: false,
+    });
+    expect(stages.transform.attention).toBeNull();
+  });
+
+  it("needs a person once the dispatch is overdue", () => {
+    const stages = judge(after(DISPATCH_GRACE_MS + 60_000));
+    expect(stages.transform.waitingOn).toMatchObject({ overdue: true });
+    expect(stages.transform.attention).toBe(
+      `Retrieve published at ${PUBLISHED} and Transform hasn't started since: its dispatch hasn't arrived`,
+    );
+  });
+
+  it("passes the wait on down the pipeline, without blaming those stages", () => {
+    const stages = judge(after(DISPATCH_GRACE_MS + 60_000));
+    for (const key of ["diff", "cache", "combine", "match", "calendar"]) {
+      expect(stages[key].waitingOn).toMatchObject({
+        reason: "upstream",
+        since: PUBLISHED,
+        overdue: false,
+      });
+      expect(stages[key].attention).toBeNull();
+    }
+    expect(stages.diff.waitingOn!.stage).toBe("transform");
+    expect(stages.website.waitingOn!.stage).toBe("match");
+  });
+
+  it("is caught up once the next run is created", () => {
+    const stages = judge(after(DISPATCH_GRACE_MS + 60_000), {
+      ...morning,
+      transform: run("2026-12-02T17:13:05Z", "2026-12-02T17:13:05Z", {
+        status: "in_progress",
+        conclusion: null,
+      }),
+    });
+    expect(Object.values(stages).map((each) => each.waitingOn)).toEqual(
+      STAGES.map(() => null),
+    );
+  });
+
+  it("counts a run its status passes over, such as Match's no-ops", () => {
+    const stages = judge(
+      Date.parse("2026-12-02T12:00:00Z"),
+      {
+        ...midday,
+        combine: run("2026-12-02T11:00:00Z", "2026-12-02T11:05:00Z"),
+      },
+      { match: "2026-12-02T11:05:00Z" },
+    );
+    expect(stages.match.waitingOn).toBeNull();
+    // Calendar's last run is still the morning's.
+    expect(stages.calendar.waitingOn).toMatchObject({
+      stage: "combine",
+      reason: "dispatch",
+      overdue: true,
+    });
+  });
+
+  it("says the missed dispatch over a wait passed down", () => {
+    const stages = judge(
+      Date.parse("2026-12-02T12:00:00Z"),
+      {
+        ...midday,
+        combine: run("2026-12-02T11:00:00Z", "2026-12-02T11:05:00Z"),
+        match: run("2026-12-02T11:05:00Z", "2026-12-02T11:35:00Z"),
+      },
+      { match: "2026-12-02T11:05:00Z" },
+    );
+    // Match published at 11:35 and the website hasn't run since 06:05, while
+    // Calendar, still on the morning's run, passes down a wait of its own.
+    expect(stages.calendar.waitingOn).toMatchObject({ reason: "dispatch" });
+    expect(stages.website.waitingOn).toMatchObject({
+      stage: "match",
+      reason: "dispatch",
+      overdue: true,
+    });
+  });
+
+  it("expects nothing of a stage whose upstream didn't succeed", () => {
+    const stages = judge(after(DISPATCH_GRACE_MS + 60_000), {
+      ...morning,
+      retrieve: run("2026-12-02T16:00:47Z", PUBLISHED, {
+        conclusion: "failure",
+        attempt: 2,
+      }),
+    });
+    expect(stages.transform.waitingOn).toBeNull();
+  });
+
+  it("doesn't pass a wait on to a stage already running", () => {
+    const stages = judge(after(DISPATCH_GRACE_MS + 60_000), {
+      ...morning,
+      diff: run("2026-12-02T05:23:40Z", "2026-12-02T05:25:06Z", {
+        status: "in_progress",
+        conclusion: null,
+      }),
+    });
+    expect(stages.diff.waitingOn).toBeNull();
+  });
+
+  it("leaves a stage it couldn't read as it was, and judges nothing by it", () => {
+    const now = after(DISPATCH_GRACE_MS + 60_000);
+    const statuses = STAGES.map((each) =>
+      deriveStage(each, reading(morning[each.key], []), now),
+    );
+    statuses[1] = { ...statuses[1], error: "GitHub answered 502" };
+    const judged = deriveWaiting(
+      statuses,
+      Object.fromEntries(
+        STAGES.map((each) => [each.key, morning[each.key].createdAt]),
+      ),
+      now,
+    );
+    expect(judged[1]).toBe(statuses[1]);
+    expect(judged[2].waitingOn).toBeNull();
   });
 });

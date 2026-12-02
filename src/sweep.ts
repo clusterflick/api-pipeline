@@ -26,7 +26,12 @@ export async function sweepStage(
   previous: StageStatus | undefined,
   memory: StageMemory,
   now: number,
-): Promise<{ status: StageStatus; memory: StageMemory }> {
+): Promise<{
+  status: StageStatus;
+  memory: StageMemory;
+  /** Its newest run's `createdAt`, of any kind: what's judged as caught up. */
+  latestRunAt: string | null;
+}> {
   const base = `/repos/${stage.repo}/actions`;
   const runs = await github.get(
     `${base}/workflows/${stage.workflow}/runs?per_page=${RUNS_PER_SWEEP}`,
@@ -92,6 +97,9 @@ export async function sweepStage(
       now,
     ),
     memory: stage.guardJob ? { noOps } : {},
+    latestRunAt: [runs[0]?.createdAt, run?.createdAt]
+      .filter((at): at is string => !!at)
+      .reduce<string | null>((a, b) => (a && a > b ? a : b), null),
   };
 }
 
