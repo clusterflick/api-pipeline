@@ -101,6 +101,12 @@ A stage queued or running isn't waiting, and a stage this sweep couldn't read
 isn't judged, nor judged by. Any stage waiting makes the status's `state`
 `running` rather than `idle`.
 
+Retrieve also checks for itself: its `Confirm Transform Started` job, after
+Create Release, waits up to 15 minutes for a Transform run and fails the run
+without one (`dispatchCheckJob`). A run failing on that alone has published,
+so it's shown as `succeeded`, not re-run, and Transform as waiting on it - the
+dashboard and the red run say the same thing.
+
 ## A stage it couldn't read
 
 GitHub's Actions API answers slow requests with a 500 or 502 after about ten

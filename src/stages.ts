@@ -50,6 +50,12 @@ export interface Stage {
    * behind, which a person has to delete.
    */
   releaseJob?: string;
+  /**
+   * A job after the release that waits for the next stage to start, and fails
+   * when it doesn't. A run failing on that alone has published: it's shown as
+   * succeeded, and the next stage as waiting on it.
+   */
+  dispatchCheckJob?: string;
 }
 
 /** data-retrieved's rerun-failed-retrieve.yml. */
@@ -71,6 +77,7 @@ export const STAGES: Stage[] = [
     workflow: "retrieve.yml",
     next: ["transform"],
     autoRerun: RETRIEVE_RERUN,
+    dispatchCheckJob: "Confirm Transform Started",
     releaseJob: "Create Release",
   },
   {

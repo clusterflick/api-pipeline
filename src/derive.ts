@@ -297,6 +297,15 @@ function describeRun(
       rerunDueAt: null,
     };
   }
+  // Failed only on its check that the next stage started: the release is
+  // out, so this stage did its part, and the next one is shown not started.
+  if (
+    stage.dispatchCheckJob !== undefined &&
+    failedJobs.length > 0 &&
+    failedJobs.every((job) => job.name === stage.dispatchCheckJob)
+  ) {
+    return { state: "succeeded", ...quiet };
+  }
 
   const rerun = stage.autoRerun;
   // The re-run workflows act on a conclusion of `failure` alone.

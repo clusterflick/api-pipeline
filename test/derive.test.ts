@@ -178,6 +178,44 @@ describe("Retrieve's automatic re-run", () => {
     );
   });
 
+  it("counts a run that failed only on confirming Transform started as published", () => {
+    const { run, jobs: finished } = finishedRetrieve(
+      "failure",
+      "2026-11-23T17:30:00Z",
+    );
+    finished.push({
+      ...finished[0],
+      name: "Confirm Transform Started",
+      conclusion: "failure",
+      completedAt: "2026-11-23T17:30:00Z",
+    });
+    // Every retrieve job passed, so Create Release did too.
+    const passed = finished.map((job) =>
+      job.name === "Confirm Transform Started"
+        ? job
+        : { ...job, conclusion: "success" },
+    );
+    const status = deriveStage(stage("retrieve"), reading(run, passed), NOW);
+    expect(status.state).toBe("succeeded");
+    expect(status.attention).toBeNull();
+    expect(status.rerunDueAt).toBeNull();
+  });
+
+  it("still fails when other jobs failed alongside the confirmation", () => {
+    const { run, jobs: finished } = finishedRetrieve(
+      "failure",
+      "2026-11-23T17:30:00Z",
+    );
+    finished.push({
+      ...finished[0],
+      name: "Confirm Transform Started",
+      conclusion: "failure",
+      completedAt: "2026-11-23T17:30:00Z",
+    });
+    const status = deriveStage(stage("retrieve"), reading(run, finished), NOW);
+    expect(status.state).not.toBe("succeeded");
+  });
+
   it("isn't expected for a timeout, which the re-run workflow ignores", () => {
     const { run, jobs: finished } = finishedRetrieve(
       "timed_out",
@@ -431,6 +469,50 @@ describe("a stage behind the one before it", () => {
     expect(stages.calendar.waitingOn).toMatchObject({ reason: "dispatch" });
     expect(stages.website.waitingOn).toMatchObject({
       stage: "match",
+      reason: "dispatch",
+      overdue: true,
+    });
+  });
+
+  it("waits on a Retrieve that failed only on confirming Transform started", () => {
+    const now = after(DISPATCH_GRACE_MS + 60_000);
+    const retrieve = deriveStage(
+      stage("retrieve"),
+      reading(
+        run("2026-12-02T16:00:47Z", PUBLISHED, { conclusion: "failure" }),
+        [
+          {
+            ...jobs.transform[0],
+            name: "Create Release",
+            conclusion: "success",
+          },
+          {
+            ...jobs.transform[0],
+            name: "Confirm Transform Started",
+            conclusion: "failure",
+          },
+        ],
+        { lastSuccessAt: PUBLISHED },
+      ),
+      now,
+    );
+    const [, transform] = deriveWaiting(
+      [
+        retrieve,
+        deriveStage(
+          stage("transform"),
+          reading(morning.transform, [], {
+            lastSuccessAt: morning.transform.updatedAt,
+          }),
+          now,
+        ),
+      ],
+      { transform: morning.transform.createdAt },
+      now,
+    );
+    expect(retrieve.state).toBe("succeeded");
+    expect(transform.waitingOn).toMatchObject({
+      stage: "retrieve",
       reason: "dispatch",
       overdue: true,
     });
