@@ -1,5 +1,5 @@
 import { DurableObject } from "cloudflare:workers";
-import { type StageStatus } from "./derive";
+import { deriveWaiting, type StageStatus } from "./derive";
 import { GitHub, type RateLimit, type ResponseCache } from "./github";
 import { STAGES, type Stage } from "./stages";
 import { sweepStage, type StageMemory } from "./sweep";
@@ -16,7 +16,7 @@ export interface PipelineStatus {
   sweptAt: string;
   /**
    * `attention` when any stage needs a person, `running` while any stage is
-   * going or due a re-run, otherwise `idle`.
+   * going, due a re-run or waiting on the stage before it, otherwise `idle`.
    */
   state: "attention" | "running" | "idle";
   /** Every stage's reason for needing a person, in pipeline order. */
@@ -89,12 +89,19 @@ export class PipelineState extends DurableObject<Env> {
           return {
             status: unreadable(stage, before, error),
             memory: memory[stage.key] ?? {},
+            latestRunAt: null,
           };
         }
       }),
     );
 
-    const stages = results.map((result) => result.status);
+    const stages = deriveWaiting(
+      results.map((result) => result.status),
+      Object.fromEntries(
+        STAGES.map((stage, index) => [stage.key, results[index].latestRunAt]),
+      ),
+      now,
+    );
     const status: PipelineStatus = {
       formatVersion: FORMAT_VERSION,
       sweptAt: new Date(now).toISOString(),
@@ -158,6 +165,7 @@ function unreadable(
     unconfirmed: false,
     error: message,
     checkedAt: null,
+    waitingOn: null,
   };
 }
 
@@ -166,8 +174,10 @@ function overall(stages: StageStatus[]): PipelineStatus["state"] {
     return "attention";
   }
   if (
-    stages.some((stage) =>
-      ["queued", "running", "rerun-due"].includes(stage.state),
+    stages.some(
+      (stage) =>
+        ["queued", "running", "rerun-due"].includes(stage.state) ||
+        stage.waitingOn,
     )
   ) {
     return "running";

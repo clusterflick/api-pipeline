@@ -79,6 +79,28 @@ The re-runs are the workflows' own rules, read from them:
 A re-run more than 15 minutes overdue is reported as not having happened,
 rather than due forever.
 
+## A stage waiting on the one before it
+
+A stage's own runs can all be green while it's behind: on 2 December 2026
+GitHub accepted Retrieve's dispatch to Transform during an Actions incident,
+and never started the run. So each stage is also judged against the stages
+before it (`waitingOn`, worked out in pipeline order):
+
+- **`dispatch`**: a stage before it last succeeded in a run that started after
+  this stage's newest run was created. Every stage dispatches the next on
+  every success, so that's a dispatch still to arrive. Its newest run means any
+  kind - Match's no-ops and the website's superseded builds count, since they
+  were dispatched too - and an attempt's start counts, so a re-run that
+  publishes is waited on from when it began. Once it's 15 minutes since the
+  stage before it published, it's `overdue`, and `attention` says the dispatch
+  hasn't arrived.
+- **`upstream`**: a stage before it is itself waiting, so this one will be next
+  once that catches up. Expected, so never `attention`.
+
+A stage queued or running isn't waiting, and a stage this sweep couldn't read
+isn't judged, nor judged by. Any stage waiting makes the status's `state`
+`running` rather than `idle`.
+
 ## A stage it couldn't read
 
 GitHub's Actions API answers slow requests with a 500 or 502 after about ten
@@ -153,6 +175,7 @@ dropped at the end of each one.
       "unconfirmed": false,
       "error": null,
       "checkedAt": "2026-11-23T17:44:00.000Z",
+      "waitingOn": null,
     },
   ],
 }

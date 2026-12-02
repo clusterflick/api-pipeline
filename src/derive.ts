@@ -64,6 +64,29 @@ export interface StageStatus {
   error: string | null;
   /** When the stage was last read successfully. */
   checkedAt: string | null;
+  /**
+   * A newer release upstream that this stage hasn't run since, or null when
+   * it's caught up. Every run is judged against the stages before it, not
+   * only its own outcome: a dispatch GitHub accepts and then drops leaves
+   * every run green, and the only sign is a stage that never started.
+   */
+  waitingOn: WaitingOn | null;
+}
+
+export interface WaitingOn {
+  /** The stage before this one that it's waiting on. */
+  stage: string;
+  /**
+   * `dispatch`: `stage` published at `since` and this one hasn't run since,
+   * so its dispatch is due or, once `overdue`, didn't arrive.
+   * `upstream`: `stage` is itself waiting, so this one will be next once it
+   * catches up. Expected, not a problem of this stage's own.
+   */
+  reason: "dispatch" | "upstream";
+  /** When the release it's waiting on was published. */
+  since: string;
+  /** A dispatch not started `DISPATCH_GRACE_MS` after it was due. */
+  overdue: boolean;
 }
 
 /**
@@ -80,6 +103,14 @@ export const STALE_AFTER_MS = 36 * 60 * 60 * 1000;
  * is usually seconds.
  */
 export const RERUN_GRACE_MS = 15 * 60 * 1000;
+
+/**
+ * How long after a stage publishes before the next not having started is a
+ * person's problem. The dispatch is sent before the publishing run even
+ * finishes, so the next run is normally listed by the first sweep after;
+ * this leaves room for a slow run list and a busy GitHub.
+ */
+export const DISPATCH_GRACE_MS = 15 * 60 * 1000;
 
 export interface StageReading {
   run: Run | null;
@@ -133,7 +164,91 @@ export function deriveStage(
     unconfirmed: reading.unconfirmed,
     error: null,
     checkedAt: new Date(now).toISOString(),
+    waitingOn: null,
   };
+}
+
+const ACTIVE: StageState[] = ["queued", "running"];
+
+/**
+ * Judges each stage against the ones before it, in pipeline order so a stage
+ * waiting passes it on to everything after it.
+ *
+ * A stage is waiting on a dispatch when one before it last succeeded in a run
+ * that started after this stage's newest run of any kind was created - no-ops
+ * and superseded runs included, since those were dispatched too. Every stage
+ * dispatches the next on every success (Match's no-op runs aside, which are
+ * never its `run`), so that gap is a dispatch still to arrive.
+ *
+ * `latestRunAt` is each stage's newest run's `createdAt`. A stage this sweep
+ * couldn't read keeps what it held, and isn't judged against: its runs aren't
+ * known.
+ */
+export function deriveWaiting(
+  stages: StageStatus[],
+  latestRunAt: Record<string, string | null>,
+  now: number,
+): StageStatus[] {
+  const judged = new Map<string, StageStatus>();
+  for (const stage of stages) {
+    if (stage.error) {
+      judged.set(stage.key, stage);
+      continue;
+    }
+
+    const upstreams = stages
+      .filter((before) => before.next.includes(stage.key))
+      .map((before) => judged.get(before.key))
+      .filter((before): before is StageStatus => !!before && !before.error);
+    const candidates: WaitingOn[] = ACTIVE.includes(stage.state)
+      ? []
+      : upstreams.flatMap((before): WaitingOn[] => {
+          if (before.waitingOn) {
+            return [
+              {
+                stage: before.key,
+                reason: "upstream",
+                since: before.waitingOn.since,
+                overdue: false,
+              },
+            ];
+          }
+          const ran = latestRunAt[stage.key] ?? null;
+          const published = before.state === "succeeded" ? before.run : null;
+          if (
+            !published ||
+            (ran !== null && Date.parse(ran) >= Date.parse(published.startedAt))
+          ) {
+            return [];
+          }
+          return [
+            {
+              stage: before.key,
+              reason: "dispatch",
+              since: published.updatedAt,
+              overdue:
+                now - Date.parse(published.updatedAt) > DISPATCH_GRACE_MS,
+            },
+          ];
+        });
+    // The one most worth saying: a missed dispatch over one still due, and
+    // either over a wait passed down.
+    const rank = (wait: WaitingOn) =>
+      wait.reason === "dispatch" ? (wait.overdue ? 0 : 1) : 2;
+    const waitingOn = candidates.sort((a, b) => rank(a) - rank(b))[0] ?? null;
+
+    const from = waitingOn && judged.get(waitingOn.stage)!;
+    judged.set(stage.key, {
+      ...stage,
+      waitingOn,
+      attention:
+        stage.attention ??
+        (waitingOn?.overdue
+          ? `${from!.name} published at ${waitingOn.since} and ${stage.name} hasn't started since: its dispatch hasn't arrived`
+          : null),
+    });
+  }
+  return stages.map((stage) => judged.get(stage.key)!);
 }
 
 const FAILED = ["failure", "timed_out", "startup_failure", "action_required"];
